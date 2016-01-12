@@ -8,7 +8,7 @@ Example : Seed app talking to Asset server , So the VCAP_SERVICES Looks somethin
   "predix-asset_ga": [
    {
     "credentials": {
-     "uri": "http://predix-asset-ga.grc-apps.svc.ice.ge.com"
+     "uri": "http://predix-asset-ga.predix.com"
     },
     "label": "predix-asset_ga",
     "name": "predix_seed_asset_ga",
@@ -26,14 +26,14 @@ At the end of this exercise, the users should be able to talk to the asset servi
 For this the user has to have a location directive in their nginx configuration, something like this 
 
 ```
-	location /api/asset { 
-		 proxy_pass "<%= ENV["vcap_service_predix_seed_asset_ga_uri"] %>”; 
-	 }
+    location /api/asset { 
+         proxy_pass "<%= ENV["vcap_service_predix_seed_asset_ga_uri"] %>”; 
+     }
 ```
-The ``` vcap_service_predix_seed_asset_ga_uri ``` will be replaced by the url http://predix-asset-ga.grc-apps.svc.ice.ge.com
+The ``` vcap_service_predix_seed_asset_ga_uri ``` will be replaced by the url http://predix-asset-ga.predix.com
 
 The format looks something like this 
-		``` vcap_service+service_name+credentials_key ```
+        ``` vcap_service+service_name+credentials_key ```
 
 The code that does this can be found at : https://github.com/muymoo/staticfile-buildpack/blob/61a59ac54e54fd3843747394e9324c5f7c411bb6/bin/get_env
 
@@ -46,10 +46,10 @@ This is recommended for Auth-Code flow type of Authorization
 # Read on the client side.
 
 For this the developer will have to have a location directive on nginx that can serve the URI’s as a JSON and then read the JSON using JS
-	
+    
 ```
-	location routes.json {    # Could be replaced with any route of developer's choice
-	    default_type 'application/json';
+    location routes.json {    # Could be replaced with any route of developer's choice
+        default_type 'application/json';
             return '{"asset-url": "<%= ENV["vcap_service_predix_seed_asset_ga_uri"] %>"}';
         }
 ```   
@@ -110,7 +110,7 @@ Here is a my take on how to.
         "View Service Free": [
             {
                 "credentials": {
-                    "uri": "dev-dashboard-server.grc-apps.svc.ice.ge.com"
+                    "uri": "dev-dashboard-server.predix.com"
                 },
                 "label": "View Service Free",
                 "name": "viewPersistenceService",
@@ -122,7 +122,7 @@ Here is a my take on how to.
         "predix-asset": [
             {
                 "credentials": {
-                    "uri": "predix-asset-mvp2-seed-app.grc-apps.svc.ice.ge.com"
+                    "uri": "predix-asset-mvp2-seed-app.predix.com"
                 },
                 "label": "predix-asset",
                 "name": "predixAssetExp2",
